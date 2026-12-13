@@ -1,0 +1,101 @@
+{
+  "family": "K-Means",
+  "parameters": {
+    "n_clusters": 2,
+    "n_init": 10
+  },
+  "source_rows": 53275,
+  "role": "Primary",
+  "split_sizes": {
+    "train": 37284,
+    "validation": 7990,
+    "test": 7990
+  },
+  "raw_columns": [
+    "LeadTime",
+    "StaysInWeekendNights",
+    "StaysInWeekNights",
+    "Adults",
+    "Children",
+    "Babies",
+    "Meal",
+    "MarketSegment",
+    "CustomerType"
+  ],
+  "example": {
+    "LeadTime": 18,
+    "StaysInWeekendNights": 0,
+    "StaysInWeekNights": 2,
+    "Adults": 3,
+    "Children": 0,
+    "Babies": 0,
+    "Meal": "Breakfast",
+    "MarketSegment": "Direct",
+    "CustomerType": "Transient"
+  },
+  "category_options": {
+    "Meal": [
+      "Breakfast",
+      "Full Board",
+      "Half Board",
+      "self Catering"
+    ],
+    "MarketSegment": [
+      "Aviation",
+      "Complementary",
+      "Corporate",
+      "Direct",
+      "Groups",
+      "Offline TA/TO",
+      "Online TA"
+    ],
+    "CustomerType": [
+      "Contract",
+      "Group",
+      "Transient",
+      "Transient-Party"
+    ]
+  },
+  "pca_explained_variance": [
+    0.415462929191026,
+    0.24627540672565185
+  ],
+  "scikit_learn_version": "1.9.1",
+  "grid_search_seconds": 126.42301770002814,
+  "preprocessing": {
+    "numeric_imputation": "Training medians",
+    "log1p": [
+      "LeadTime",
+      "TotalNights"
+    ],
+    "standard_scaling": [
+      "LeadTime",
+      "TotalNights",
+      "PartySize"
+    ],
+    "categorical": "Training modes, weighted one-hot (1/sqrt(2)), unknown categories ignored",
+    "transformed_features": [
+      "log_scaled__LeadTime",
+      "log_scaled__TotalNights",
+      "party_scaled__PartySize",
+      "category__Meal_Breakfast",
+      "category__Meal_Full Board",
+      "category__Meal_Half Board",
+      "category__Meal_self Catering",
+      "category__MarketSegment_Aviation",
+      "category__MarketSegment_Complementary",
+      "category__MarketSegment_Corporate",
+      "category__MarketSegment_Direct",
+      "category__MarketSegment_Groups",
+      "category__MarketSegment_Offline TA/TO",
+      "category__MarketSegment_Online TA",
+      "category__CustomerType_Contract",
+      "category__CustomerType_Group",
+      "category__CustomerType_Transient",
+      "category__CustomerType_Transient-Party"
+    ],
+    "pca": "Visualization only"
+  },
+  "selection": "Maximize validation silhouette within the selected role among converged models with at least 2% in each validation cluster. Break ties with lower Davies\u2013Bouldin, then fewer clusters.",
+  "predictor_input": "Raw booking DataFrame"
+}

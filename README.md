@@ -1,19 +1,58 @@
-# Hotel_demand_ML
- 
-a machine learning project for a hotel booking booking system. 
-github url : https://github.com/Sahhar-eng/Hotel_demand_ML.git
-## Classification workflow
+### Clustering results
 
-1. `src/Notebooks/general_EDA.ipynb`: inspect and clean source data.
-2. `src/Notebooks/classification_feature.ipynb`: training-only cancellation EDA, eligible input selection, chronological splitting, and CSV export.
-3. `src/Notebooks/classification_model.ipynb`: load CSVs and fit imputation, standard scaling, one-hot encoding, and logistic regression in one pipeline. The notebook is supplied unexecuted; running its training cell fits the model. Test evaluation is disabled by default.
+[Status](#project-status) · [Results and figures](#results-and-figures) · [Application handoff](#application-handoff)
 
-Current data lives in `src/data/classification_features/basic/`: `train.csv`, `validation.csv`, `test.csv`, and `split_summary.csv`. EDA figures are in `plots/`. The split CSVs contain unscaled, unencoded inputs, the `IsCanceled` target, and a `source_row_id` that must not be used as a predictor. No JSON, NPZ, or joblib files are needed for this workflow.
+#### Project status
 
-The source EDA's target-dependent zero-guest filtering and deduplication assumptions still need review. The historical test cohort was inspected in an earlier experiment; use a fresh future holdout for an unbiased final evaluation of later choices.
+- [x] Cleaned the City Hotel (H2) booking data and prepared the classification baseline.
+- [x] Compared baseline and tuned configurations for K-Means, complete-link Agglomerative Clustering, and MBSAS. Evaluated Gaussian Mixture as a backup.
+- [x] Produced the clustering evaluation tables, PCA plots, dendrogram, and booking-segment profiles.
+- [x] Saved and verified the fitted K-Means predictor for application use.
+- [ ] Integrate clustering into the team application and verify the full demo.
+- [ ] Add final supervised results once the team has reviewed them.
 
-## Clustering workflow
+#### Results and figures
 
-From the repository root, run `python -m pip install -r requirements.txt` in the project's Python environment. Open `src/Notebooks/clustering_model.ipynb` in Jupyter or VS Code and run all cells. For Colab, set `PROJECT_ROOT` or `CLEANED_CSV` only when the data is at a different remote path.
+The clustering notebook evaluated **73 configurations** using booking attributes such as lead time, stay length, and party size. Model selection used validation silhouette, Davies–Bouldin, and a minimum cluster size. The silhouette for a booking is
 
-The notebook writes results to `outputs/clustering/` and the local fitted bundle to `artifacts/clustering/booking_segments.joblib`. The [clustering report](outputs/clustering/results_summary.md) explains the model selection and shows how to load the fitted predictor in the app. Keep the joblib file locally for the demo and omit it from the submission ZIP.
+$$
+s = \frac{b-a}{\max(a,b)}
+$$
+
+where $a$ is its mean distance to its own group and $b$ is its lowest mean distance to another group.
+
+**Two-cluster K-Means** was the best eligible primary model. Its held-out groups had median booking lead times of **87 days** and **6 days**. The **six-cluster complete-link hierarchy** gives a more detailed view for the demo.
+
+![PCA plot of the two K-Means booking segments](outputs/clustering/pca_clusters.png)
+
+<details>
+<summary>Held-out results and complete-link figures</summary>
+
+| Algorithm | Baseline silhouette | Tuned silhouette | Tuned Davies–Bouldin |
+| --- | ---: | ---: | ---: |
+| K-Means | 0.211 | **0.289** | 1.399 |
+| Complete-link Agglomerative | 0.142 | 0.200 | 1.565 |
+| MBSAS | 0.264 | 0.264 | 1.504 |
+| Gaussian Mixture (backup) | 0.044 | 0.300 | 1.343 |
+
+![PCA plot of the six complete-link booking segments](outputs/clustering/hierarchical_pca_clusters.png)
+
+![Complete-link dendrogram showing the six-cluster cut](outputs/clustering/hierarchical_dendrogram.png)
+
+[Full clustering report](outputs/clustering/results_summary.md) · [Model comparison CSV](outputs/clustering/model_comparison.csv) · [Grid-search CSV](outputs/clustering/grid_search.csv) · [Cluster-count chart](outputs/clustering/cluster_count_search.png)
+
+</details>
+
+#### Application handoff
+
+```mermaid
+sequenceDiagram
+    participant App as Team application
+    participant Model as Saved clustering predictor
+    App->>Model: Load fitted bundle once at startup
+    App->>Model: Pass the booking fields
+    Model-->>App: Return the cluster ID
+```
+
+> [!NOTE]
+> Running the notebook creates `artifacts/clustering/booking_segments.joblib` locally. The bundle contains the fitted preprocessing and predictor. See the [loading example](outputs/clustering/results_summary.md#8-load-the-fitted-model-from-the-application) for the app handoff.

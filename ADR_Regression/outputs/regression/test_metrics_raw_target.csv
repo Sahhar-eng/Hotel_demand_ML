@@ -1,0 +1,2 @@
+model,raw_target_n_rows,raw_target_mae,raw_target_mse,raw_target_rmse,raw_target_r2,raw_target_mape_pct,raw_target_medae
+hist_gradient_boosting,11746,17.2229,605.0933,24.5986,0.6908,16.501,12.1564

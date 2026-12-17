@@ -1,0 +1,2 @@
+rows_in,rows_dropped_duplicates,duplicate_rows_retained,children_missing_filled_zero,rows_dropped_nonpositive_adr,rows_out
+79330,0,25902,4,1208,78122

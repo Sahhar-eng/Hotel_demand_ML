@@ -1,0 +1,17 @@
+metric,value
+rows,79330.0
+duplicate_rows,25902.0
+adr_zero_rows,1208.0
+adr_negative_rows,0.0
+adr_min,0.0
+adr_p50,99.9
+adr_p99,228.0
+adr_p995,246.6248499999997
+adr_max,5400.0
+adr_rows_above_500,2.0
+adr_skew,23.16174513798156
+nights_zero_both,331.0
+adults_zero,390.0
+country_unknown,0.0
+agent_none,8131.0
+company_none,75641.0

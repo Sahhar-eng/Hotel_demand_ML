@@ -1,0 +1,17 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# IDE
+.vscode/
+
+# Large Random Forest artifacts
+ADR_Regression/artifacts/regression/models/random_forest*.joblib
+
+# Temporary files
+*.log
+.DS_Store
+Thumbs.db

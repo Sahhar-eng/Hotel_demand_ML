@@ -1,0 +1,5 @@
+model,search_method,cv_folds,n_candidates,optimisation_metric,best_params,best_cv_rmse,best_cv_rmse_std,best_cv_mae,best_cv_r2,search_time_s,final_fit_time_s
+linear_ridge,grid search,3,5,mean cross-validated RMSE,"{""model__alpha"": 1.0}",18.9599,0.0726,13.0213,0.672,42.01,1.95
+knn,random search,3,3,mean cross-validated RMSE,"{""model__n_neighbors"": 79, ""model__p"": 1, ""model__weights"": ""distance""}",20.2683,0.2497,11.7812,0.617,28.89,0.39
+random_forest,random search,3,4,mean cross-validated RMSE,"{""model__n_estimators"": 100, ""model__min_samples_leaf"": 1, ""model__max_samples"": 0.9, ""model__max_features"": 0.3, ""model__max_depth"": null}",11.098,0.1566,5.3569,0.8876,95.94,13.15
+hist_gradient_boosting,random search,3,6,mean cross-validated RMSE,"{""model__l2_regularization"": 0.03148911647956861, ""model__learning_rate"": 0.1785436060870726, ""model__max_iter"": 350, ""model__max_leaf_nodes"": 15, ""model__min_samples_leaf"": 10}",11.5849,0.1557,6.8723,0.8776,73.13,2.32

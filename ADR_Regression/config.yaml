@@ -1,0 +1,70 @@
+# ---------------------------------------------------------------------------
+# CSE382 - End-to-End ML Project  |  Task A: ADR regression (City Hotel, H2)
+# ---------------------------------------------------------------------------
+seed: 42
+
+paths:
+  # Dataset location, relative to the project root. Override with
+  # `--data-path PATH` or the H2_DATA_PATH environment variable.
+  # Raw source, not src/data/processed_EDA/H2_cleaned.csv: see REGRESSION.md
+  # for the audit of that file (it drops Company and keeps ADR = 0 rows).
+  data_path: src/data/raw/H2.csv
+  artifacts_dir: artifacts/regression
+  outputs_dir: outputs/regression
+  figures_dir: outputs/regression/figures
+
+data:
+  target: ADR
+  # Outcome / post-booking columns, removed from the feature matrix.
+  # Per-column justification lives in src/features/build_features.py
+  # (LEAKAGE_DECISIONS) and is written to outputs/regression/leakage_audit.csv.
+  leakage_drop:
+    - IsCanceled
+    - ReservationStatus
+    - ReservationStatusDate
+    - AssignedRoomType
+    - BookingChanges
+    - DaysInWaitingList
+  # ADR <= 0 is not a price (complimentary bookings / PMS artefacts).
+  drop_nonpositive_target: true
+  # 25,902 rows are exact duplicates. They are retained: the CSV has no booking
+  # identifier, so identical rows are plausibly distinct bookings, and dropping
+  # 33% of the data would bias the target distribution.
+  drop_duplicates: false
+
+target:
+  # Upper winsorisation bound, fitted on the TRAIN target only.
+  winsorize_upper_quantile: 0.995
+  log_transform: false
+
+split:
+  # temporal = chronological on the booking-creation date (arrival - LeadTime).
+  # random is only used by the `protocols` robustness command.
+  strategy: temporal
+  # Keep identical bookings in one split: with a plain row split, duplicate
+  # feature vectors leak from train into test.
+  group_by_duplicates: true
+  test_size: 0.15
+  val_size: 0.15
+
+cv:
+  n_splits: 5
+  scoring: neg_root_mean_squared_error
+
+# Search budget per model, kept small so the pipeline runs on a laptop CPU.
+search:
+  linear_ridge:
+    method: grid
+    cv_folds: 3
+  knn:
+    method: randomized
+    n_iter: 3
+    cv_folds: 3
+  random_forest:
+    method: randomized
+    n_iter: 4
+    cv_folds: 3
+  hist_gradient_boosting:
+    method: randomized
+    n_iter: 6
+    cv_folds: 3

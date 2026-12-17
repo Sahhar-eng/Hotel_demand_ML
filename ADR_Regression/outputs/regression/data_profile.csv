@@ -1,0 +1,32 @@
+column,dtype,n_unique,n_missing,pct_missing,min,median,mean,max,skew,most_frequent
+IsCanceled,int64,2,0,0.0,0.0,0.0,0.417,1.0,0.336,
+LeadTime,int64,453,0,0.0,0.0,74.0,109.736,629.0,1.39,
+ArrivalDateYear,int64,3,0,0.0,2015.0,2016.0,2016.174,2017.0,-0.253,
+ArrivalDateMonth,str,12,0,0.0,,,,,,August (8983)
+ArrivalDateWeekNumber,int64,53,0,0.0,1.0,27.0,27.177,53.0,-0.01,
+ArrivalDateDayOfMonth,int64,31,0,0.0,1.0,16.0,15.787,31.0,-0.007,
+StaysInWeekendNights,int64,14,0,0.0,0.0,1.0,0.795,16.0,1.134,
+StaysInWeekNights,int64,29,0,0.0,0.0,2.0,2.183,41.0,2.956,
+Adults,int64,5,0,0.0,0.0,2.0,1.851,4.0,-0.431,
+Children,float64,4,4,0.005,0.0,0.0,0.091,3.0,4.337,
+Babies,int64,5,0,0.0,0.0,0.0,0.005,10.0,44.775,
+Meal,str,4,0,0.0,,,,,,BB (62305)
+Country,str,166,24,0.03,,,,,,PRT (30960)
+MarketSegment,str,8,0,0.0,,,,,,Online TA (38748)
+DistributionChannel,str,5,0,0.0,,,,,,TA/TO (68945)
+IsRepeatedGuest,int64,2,0,0.0,0.0,0.0,0.026,1.0,6.006,
+PreviousCancellations,int64,10,0,0.0,0.0,0.0,0.08,21.0,16.585,
+PreviousBookingsNotCanceled,int64,73,0,0.0,0.0,0.0,0.132,72.0,23.117,
+ReservedRoomType,str,8,0,0.0,,,,,,A (62595)
+AssignedRoomType,str,9,0,0.0,,,,,,A (57007)
+BookingChanges,int64,21,0,0.0,0.0,0.0,0.187,21.0,7.246,
+DepositType,str,3,0,0.0,,,,,,No Deposit (66442)
+Agent,str,224,0,0.0,,,,,,9 (31955)
+Company,str,208,0,0.0,,,,,,NONE (75641)
+DaysInWaitingList,int64,115,0,0.0,0.0,0.0,3.227,391.0,10.305,
+CustomerType,str,4,0,0.0,,,,,,Transient (59404)
+ADR,float64,5405,0,0.0,0.0,99.9,105.304,5400.0,23.162,
+RequiredCarParkingSpaces,int64,4,0,0.0,0.0,0.0,0.024,3.0,6.302,
+TotalOfSpecialRequests,int64,6,0,0.0,0.0,0.0,0.547,5.0,1.404,
+ReservationStatus,str,3,0,0.0,,,,,,Check-Out (46228)
+ReservationStatusDate,str,864,0,0.0,,,,,,10/21/2015 (1416)

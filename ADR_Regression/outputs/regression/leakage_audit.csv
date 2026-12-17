@@ -1,0 +1,43 @@
+feature,kind,status,justification
+ADR,source,target,Prediction target.
+IsCanceled,source,drop_leakage,"Whether the booking was cancelled is only known when the booking ends. It is the classification target, and cancellations correlate with discounted/re-sold rates - using it is direct target leakage."
+ReservationStatus,source,drop_leakage,Final reservation status (Check-Out / Canceled / No-Show) is the outcome of the booking. Direct leakage of the fate of the booking.
+ReservationStatusDate,source,drop_leakage,Date the final status was set; it is after the booking and encodes when/if the guest cancelled. Indirect leakage of the outcome.
+AssignedRoomType,source,drop_leakage,"The room actually given is assigned at check-in. ADR is largely the price of the room sold, so this is post-booking information that would not exist at the prediction point."
+BookingChanges,source,drop_leakage,"Number of amendments to the booking; by construction these happen after the booking was created, so the value at booking time is 0."
+DaysInWaitingList,source,drop_leakage,Days the booking sat on the waiting list before being confirmed - only known once the confirmation process finished.
+LeadTime,source,keep,Days between booking creation and arrival. Known exactly at the prediction point; the main driver of early-bird discounts.
+ArrivalDateYear,source,keep,The arrival date is chosen by the guest at booking. Captures the year-on-year rate level (2017 rates are clearly higher).
+ArrivalDateMonth,source,keep,Arrival month is known at booking and drives strong seasonality.
+ArrivalDateWeekNumber,source,keep,"Arrival week, known at booking; finer seasonality than month."
+ArrivalDateDayOfMonth,source,keep,"Arrival day of month, known at booking."
+StaysInWeekendNights,source,keep,"Requested length of stay, known at booking; weekend nights are priced higher."
+StaysInWeekNights,source,keep,"Requested length of stay, known at booking."
+Adults,source,keep,Party size requested at booking; affects room and rate.
+Children,source,keep,Party size requested at booking.
+Babies,source,keep,Party size requested at booking.
+Meal,source,keep,Meal package booked with the rate; known at booking.
+Country,source,keep,"Guest country of origin, supplied at booking; proxies market and rate policy."
+MarketSegment,source,keep,Segment the booking was made in; known at booking and strongly rate-relevant.
+DistributionChannel,source,keep,Channel the booking came through; known at booking (OTA vs direct pricing).
+IsRepeatedGuest,source,keep,"Guest history flag, available at booking."
+PreviousCancellations,source,keep,Guest history from the PMS at booking time (0 for new guests).
+PreviousBookingsNotCanceled,source,keep,Guest history at booking time; basis of the loyalty discount.
+ReservedRoomType,source,keep,The room type requested at booking. This is the legitimate room-price signal; the ASSIGNED room type is the leaky one.
+DepositType,source,keep,Deposit arrangement agreed at booking; non-refundable deposits carry a different rate.
+Agent,source,keep,"Travel agency ID recorded on the booking. Categorical ID; high cardinality, handled by infrequent-category grouping. NONE = direct/no agency."
+Company,source,keep,Company/entity on the booking (negotiated corporate rates). Mostly NONE; NONE is informative itself.
+CustomerType,source,keep,Booking/customer classification written on the reservation when it is created. Flagged as the one borderline column: if a team argues it is derived at check-out it should be dropped. An ablation without it is reported in outputs/regression/ablation.csv.
+RequiredCarParkingSpaces,source,keep,Parking spaces requested at booking.
+TotalOfSpecialRequests,source,keep,Special requests recorded at booking.
+total_nights,derived,keep,"Weekend + weekday nights; the booked stay length, known at booking."
+total_guests,derived,keep,Adults + children + babies requested at booking.
+has_children,derived,keep,Children + babies > 0; family stays price differently.
+month_num / month_sin / month_cos,derived,keep,Cyclical encoding of the arrival month so a linear model does not treat December and January as far apart.
+arrival_dow_num / dow_sin / dow_cos,derived,keep,"Weekday of the arrival date, reconstructed from year+month+day, all known at booking. Weekend arrivals are priced higher."
+prev_success_rate,derived,keep,PreviousBookingsNotCanceled / (not cancelled + cancelled); guest reliability from history available at booking. 0 when the guest has no history.
+is_agent_booking / is_company_booking,derived,keep,Whether an agency / company is attached to the booking (Agent/Company != NONE).
+room_type_changed,derived,rejected,"AssignedRoomType != ReservedRoomType. Tempting, but the assignment happens at check-in, so it leaks post-booking information."
+revenue = ADR * nights,derived,rejected,Directly contains the target.
+adr_per_guest / adr_per_night,derived,rejected,Algebraic functions of the target.
+booking_date = arrival - LeadTime,derived,rejected,"Deterministic function of two features already present, so it adds no information; kept out to avoid a misleading 'extra' feature."

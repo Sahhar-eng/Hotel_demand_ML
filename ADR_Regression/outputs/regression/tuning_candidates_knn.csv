@@ -1,0 +1,4 @@
+candidate_id,params,cv_rmse_mean,cv_rmse_std,cv_mae_mean,cv_r2_mean,fit_time_s
+0,"{""model__n_neighbors"": 56, ""model__p"": 1, ""model__weights"": ""uniform""}",23.665963309545162,0.23925168813384642,17.028720196827106,0.47780756181516165,7.37
+1,"{""model__n_neighbors"": 76, ""model__p"": 1, ""model__weights"": ""uniform""}",23.998152462283116,0.27315984651114666,17.397504591339786,0.46304791121834143,10.87
+2,"{""model__n_neighbors"": 79, ""model__p"": 1, ""model__weights"": ""distance""}",20.26829992403819,0.24967302687141377,11.781159012918101,0.6169881150439588,10.65

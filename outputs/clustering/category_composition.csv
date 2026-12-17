@@ -1,0 +1,30 @@
+cluster,category,bookings,share,feature
+0,Breakfast,4231,0.7823594674556213,Meal
+0,Half Board,358,0.06619822485207101,Meal
+0,self Catering,819,0.15144230769230768,Meal
+1,Breakfast,1933,0.7486444616576298,Meal
+1,Full Board,2,0.000774593338497289,Meal
+1,Half Board,80,0.030983733539891558,Meal
+1,self Catering,567,0.21959721146398142,Meal
+0,Aviation,2,0.0003698224852071006,MarketSegment
+0,Complementary,13,0.002403846153846154,MarketSegment
+0,Corporate,28,0.005177514792899409,MarketSegment
+0,Direct,416,0.07692307692307693,MarketSegment
+0,Groups,277,0.05122041420118343,MarketSegment
+0,Offline TA/TO,780,0.14423076923076922,MarketSegment
+0,Online TA,3892,0.7196745562130178,MarketSegment
+1,Aviation,25,0.009682416731216111,MarketSegment
+1,Complementary,72,0.027885360185902403,MarketSegment
+1,Corporate,290,0.1123160340821069,MarketSegment
+1,Direct,434,0.1680867544539117,MarketSegment
+1,Groups,122,0.047250193648334625,MarketSegment
+1,Offline TA/TO,255,0.09876065065840434,MarketSegment
+1,Online TA,1384,0.5360185902401239,MarketSegment
+0,Contract,120,0.022189349112426034,CustomerType
+0,Group,19,0.0035133136094674558,CustomerType
+0,Transient,4595,0.8496671597633136,CustomerType
+0,Transient-Party,674,0.1246301775147929,CustomerType
+1,Contract,97,0.03756777691711851,CustomerType
+1,Group,14,0.005422153369481022,CustomerType
+1,Transient,2120,0.8210689388071263,CustomerType
+1,Transient-Party,351,0.13594113090627422,CustomerType

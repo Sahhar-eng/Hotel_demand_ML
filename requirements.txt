@@ -11,6 +11,7 @@ plotly
 
 # Machine Learning
 scikit-learn
+torch
 xgboost
 lightgbm
 catboost
@@ -21,6 +22,7 @@ feature-engine
 category-encoders
 
 # Model Evaluation and Interpretation
+optuna
 shap
 
 # Jupyter Notebooks
@@ -29,6 +31,11 @@ ipykernel
 
 # Model Saving
 joblib
+
+# Web Application & API
+fastapi
+uvicorn
+threadpoolctl
 
 # Utilities
 tqdm

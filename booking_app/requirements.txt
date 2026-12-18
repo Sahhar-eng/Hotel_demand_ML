@@ -1,0 +1,11 @@
+# Unified environment: install the root requirements.txt into .venv.
+# Minimal web-app runtime dependencies:
+fastapi
+uvicorn
+scikit-learn
+xgboost
+pandas
+numpy
+scipy
+joblib
+threadpoolctl

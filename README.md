@@ -21,10 +21,10 @@ The project uses **H2**, the City Hotel portion of the Hotel Booking Demand data
 
 | Task | Objective | Current status |
 | --- | --- | --- |
-| **Regression** | Predict the Average Daily Rate (`ADR`) | ⏳ Results pending |
-| **Classification** | Predict whether a booking will be canceled (`IsCanceled`) | ✅ Logistic regression baseline evaluated · ⏳ Tuned model comparisons pending |
-| **Clustering** | Identify booking segments from booking attributes | ✅ Baseline and tuned experiments, PCA plots, dendrogram, and saved predictor |
-| **Application** | Present predictions and clustering analysis through a shared interface | ⏳ Integrated demo pending |
+| **Regression** | Predict the Average Daily Rate (`ADR`) | ✅ 4 models (baseline & tuned), leakage audit, and saved `hist_gradient_boosting` pipeline |
+| **Classification** | Predict whether a booking will be canceled (`IsCanceled`) | ✅ 5+ models (baseline & tuned), PCA & LDA experiments, final test evaluation, and saved `XGBoost` pipeline |
+| **Clustering** | Identify booking segments from booking attributes | ✅ Baseline and tuned experiments, PCA plots, dendrogram, and saved K-Means predictor |
+| **Application** | Present predictions and model analysis through a shared interface | ✅ Integrated FastAPI booking desk & Model Analysis dashboard (`booking_app/`) |
 
 ```mermaid
 flowchart LR
@@ -32,50 +32,44 @@ flowchart LR
     EDA --> REG["Regression: predict ADR"]
     EDA --> CLS["Classification: estimate cancellation risk"]
     EDA --> CLU["Clustering: discover booking segments"]
-    REG --> RV["Regression comparison pending"]
-    CLS --> CV["Logistic regression baseline"]
-    CLU --> CM["Model comparison and saved K-Means predictor"]
-    RV --> APP["Team application"]
+    REG --> RV["HistGradientBoosting tuned (Test R² 0.70)"]
+    CLS --> CV["XGBoost tuned + PCA/LDA (Test ROC-AUC 0.83)"]
+    CLU --> CM["K-Means k=2 + complete-link demo (Test Sil. 0.289)"]
+    RV --> APP["FastAPI booking desk & analysis UI"]
     CV --> APP
     CM --> APP
 ```
 
 ## Classification results
 
-The [classification workflow](src/Notebooks/classification_model.ipynb) predicts cancellation at booking creation. The current baseline is **logistic regression** with 20 source features. Its pipeline fits numeric imputation, standard scaling, categorical imputation, and one-hot encoding on the training partition. The input includes fields such as lead time, booking channel, and previous booking history. `source_row_id` is used to check split integrity.
+The [classification workflow](src/Notebooks/classification_models_and_tuning.ipynb) and modular [booking_app/pipelines.py](booking_app/pipelines.py) predict cancellation (`IsCanceled`) at booking creation using **20 booking-time features** (11 numeric including `RequiredCarParkingSpaces` and `TotalOfSpecialRequests`, plus 9 categoricals). Numeric imputation (`median`) + `RobustScaler` and categorical imputation (`most_frequent`) + `OneHotEncoder(min_frequency=20)` are fitted strictly on training data (170 encoded dimensions).
 
 ### Chronological splits
 
-| Split | Bookings | Cancellation rate |
-| --- | ---: | ---: |
-| Training | 26,375 | 26.40% |
-| Validation | 4,157 | 25.43% |
-| Historical test | 10,740 | 29.35% |
+| Split | Bookings | Booking date range | Cancellation rate |
+| --- | ---: | --- | ---: |
+| Training | 31,959 | 2014-10-17 → 2016-10-02 | 29.41% |
+| Validation | 10,576 | 2016-10-03 → 2017-01-30 | 33.00% |
+| Test | 10,740 | 2017-01-31 → 2017-08-30 | 29.35% |
 
-[Split summary](src/data/classification_features/basic/split_summary.csv) · [Feature preparation notebook](src/Notebooks/classification_feature.ipynb)
+[Split summary](src/data/classification_features/basic/split_summary.csv) · [Feature preparation notebook](src/Notebooks/classification_feature.ipynb) · [Full test comparison](outputs/classification/final_test_comparison.csv) · [PCA & LDA comparison](outputs/classification/pca_lda_comparison.csv)
 
-### Logistic regression baseline
+### Baseline vs. tuned test performance (selected by validation PR-AUC)
 
-Precision, recall, and F1 use a **0.50** cancellation threshold. ROC-AUC and average precision use the predicted probabilities.
+| Model | Config | Test Accuracy | Test ROC-AUC | Test PR-AUC | Test F1 | Deployed |
+| --- | --- | ---: | ---: | ---: | ---: | :---: |
+| Logistic regression | Baseline / Tuned | 74.19% / 74.56% | 0.7884 / 0.7877 | 0.5857 / 0.5821 | 0.5905 / 0.5853 | |
+| KNN | Baseline / Tuned | 73.88% / 74.59% | 0.7341 / 0.7461 | 0.5200 / 0.5458 | 0.5059 / 0.5135 | |
+| Random Forest | Baseline / Tuned | 75.07% / 75.07% | 0.8160 / 0.8160 | 0.6164 / 0.6164 | 0.6109 / 0.6109 | |
+| **XGBoost** | Baseline / **Tuned** | 75.23% / **76.17%** | 0.8272 / **0.8275** | 0.6333 / **0.6321** | 0.6330 / **0.6194** | ✅ |
+| Stacking ensemble | Baseline / Tuned | 72.01% / 72.64% | 0.8212 / 0.8233 | 0.6194 / 0.6234 | 0.6254 / 0.6285 | |
 
-| Split | Accuracy | ROC-AUC | Average precision | Precision | Recall | F1 |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Training | 76.37% | 0.7934 | 0.5666 | 0.6098 | 0.2911 | 0.3941 |
-| **Validation** | **75.46%** | **0.7465** | **0.4944** | **0.5580** | **0.1684** | **0.2587** |
-| Historical test | 71.37% | 0.7400 | 0.5041 | 0.5254 | 0.2525 | 0.3411 |
+### PCA & LDA dimensionality reduction (Section 9)
 
-**Main finding.** The baseline correctly flagged **178 of 1,057** actual cancellations on validation. The low recall at the current threshold makes recall and precision important when comparing the next models.
-
-> [!NOTE]
-> The historical test cohort was inspected in an earlier experiment. Its scores are reported for context. The final comparison will use a fresh future holdout once inputs, hyperparameters, and the classification threshold are fixed.
+PCA fitted on training data compresses **170 encoded dimensions → 45 components** at **95% explained variance**; binary LDA projects to **1 discriminant component**. On validation, 1D LDA slightly improved Logistic Regression (`PR-AUC 0.6608 → 0.6634`), PCA improved KNN (`ROC-AUC 0.7907 → 0.7938`), while Random Forest and XGBoost performed best on original features.
 
 <details>
-<summary>Validation confusion matrix and EDA figures</summary>
-
-| Actual class | Predicted not canceled | Predicted canceled |
-| --- | ---: | ---: |
-| Not canceled | 2,959 | 141 |
-| Canceled | 879 | 178 |
+<summary>Classification EDA figures</summary>
 
 ![Cancellation class balance in the classification workflow](src/data/classification_features/basic/plots/class_balance.png)
 
@@ -114,31 +108,41 @@ The [clustering notebook](src/Notebooks/clustering_model.ipynb) uses advance boo
 
 ## Regression
 
-The regression task predicts the **Average Daily Rate (`ADR`)** for a City Hotel booking. The baseline and tuned comparison will be added after the regression results are reviewed.
+The [ADR regression workflow](ADR_Regression/main.py) predicts **Average Daily Rate (`ADR`)** at booking creation using **36 engineered booking-time features** on a temporal grouped split (`54,658` train / `11,718` val / `11,746` test), excluding 6 post-booking leakage columns (`IsCanceled`, `ReservationStatus`, `ReservationStatusDate`, `AssignedRoomType`, `BookingChanges`, `DaysInWaitingList`).
 
-| Results to publish | Status |
-| --- | --- |
-| Features and prediction point | Pending |
-| Baseline and tuned model comparison | Pending |
-| Held-out MAE, RMSE, and $R^2$ | Pending |
-| Selected model and fitted artifact | Pending |
+| Model | Baseline Test RMSE | Tuned Test RMSE | Tuned Test MAE | Tuned Test $R^2$ | Deployed |
+| --- | ---: | ---: | ---: | ---: | :---: |
+| Linear Ridge | 25.35 | 25.35 | 19.24 | 0.6123 | |
+| KNN Regressor | 38.56 | 37.66 | 28.66 | 0.1444 | |
+| Random Forest | 25.05 | 25.56 | 18.87 | 0.6059 | |
+| **HistGradientBoosting** | 24.31 | **22.31** | **16.07** | **0.6998** | ✅ |
+
+[Regression comparison](ADR_Regression/outputs/regression/model_comparison.csv) · [Leakage audit](ADR_Regression/outputs/regression/leakage_audit.csv) · [Metadata](ADR_Regression/artifacts/regression/metadata.json)
 
 ## Quick start
 
-From a Python environment opened at the repository root, install the dependencies:
+From the repository root, create and use **one single virtual environment (`.venv`)** for all notebooks, training scripts, and the web application:
 
 ```powershell
-python -m pip install -r requirements.txt
+python -m venv .venv
+.\.venv\Scripts\python -m pip install -r requirements.txt
+.\.venv\Scripts\python -m booking_app.train
+.\.venv\Scripts\python -m uvicorn booking_app.api:app --host 127.0.0.1 --port 8000
 ```
 
-Open the notebooks in Jupyter or VS Code and run the cells in order.
+Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/) for the booking desk UI or [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs) for the interactive API docs.
 
-| Step | Notebook | Output |
+- `python -m booking_app.train` **loads** the saved per-task artifacts (`ADR_Regression/artifacts/regression/best_model.joblib`, `artifacts/classification/best_classifier.joblib`, `artifacts/clustering/booking_segments.joblib`) and packages them into `runtime/models.joblib` without retraining.
+- Pass `--retrain` to rebuild locked classification and clustering artifacts from Python, or `--retune` to also re-run chronological CV hyperparameter tuning for classification.
+
+| Step | Notebook / Entrypoint | Output |
 | --- | --- | --- |
 | 1 · Clean and explore H2 | [general_EDA.ipynb](src/Notebooks/general_EDA.ipynb) | Cleaned City Hotel CSV and EDA |
 | 2 · Prepare classification data | [classification_feature.ipynb](src/Notebooks/classification_feature.ipynb) | Chronological splits and EDA figures |
-| 3 · Run the classification baseline | [classification_model.ipynb](src/Notebooks/classification_model.ipynb) | Training loss, validation metrics, and confusion matrix |
-| 4 · Run the clustering experiment | [clustering_model.ipynb](src/Notebooks/clustering_model.ipynb) | Comparison tables, figures, profiles, and fitted model bundle |
+| 3 · Classification + PCA/LDA + export | [classification_models_and_tuning.ipynb](src/Notebooks/classification_models_and_tuning.ipynb) or `python -m booking_app.train --retune` | Baseline vs. tuned comparisons, PCA/LDA tables, final test results, and `artifacts/classification/best_classifier.joblib` |
+| 4 · Regression (ADR) | [ADR_Regression/main.py](ADR_Regression/main.py) | Comparison tables, figures, and `ADR_Regression/artifacts/regression/best_model.joblib` |
+| 5 · Clustering | [clustering_model.ipynb](src/Notebooks/clustering_model.ipynb) | Comparison tables, figures, profiles, and `artifacts/clustering/booking_segments.joblib` |
+| 6 · Launch web app | `.\.venv\Scripts\python -m uvicorn booking_app.api:app --host 127.0.0.1 --port 8000` | End-to-end FastAPI booking desk & model analysis dashboard |
 
 If you are using the existing cleaned CSV and classification splits, you can open the corresponding model notebook directly. For a Colab-backed clustering run, use `PROJECT_ROOT` or `CLEANED_CSV` if the data is in a different location on the remote kernel.
 
@@ -149,43 +153,48 @@ Hotel_demand_ML/
 ├── CSE382_Project_Description_Milestones.pdf
 ├── README.md
 ├── requirements.txt
+├── ADR_Regression/                 # Task A: modular regression pipeline, outputs & artifact
+├── booking_app/                    # Unified FastAPI backend + web UI (all 3 pipelines)
 ├── src/
 │   ├── Notebooks/
 │   │   ├── general_EDA.ipynb
 │   │   ├── classification_feature.ipynb
-│   │   ├── classification_model.ipynb
+│   │   ├── classification_models_and_tuning.ipynb
 │   │   └── clustering_model.ipynb
 │   └── data/
 │       ├── raw/H2.csv
 │       ├── processed_EDA/H2_cleaned.csv
 │       └── classification_features/basic/
 ├── outputs/
+│   ├── classification/             # Baseline vs tuned, PCA/LDA, and final test tables
 │   └── clustering/                 # Reports, metrics, profiles, and figures
-└── artifacts/
-    └── clustering/                 # Fitted bundle generated locally
+├── artifacts/
+│   ├── classification/             # Local best_classifier.joblib (excluded from ZIP)
+│   └── clustering/                 # Local booking_segments.joblib (excluded from ZIP)
+├── runtime/                        # Local models.joblib + SQLite DB (excluded from ZIP)
+└── tests/
+    └── test_booking_flow.py        # End-to-end HTTP integration tests
 ```
 
 ## Evaluation and reproducibility
 
 | Workflow | Evaluation design |
 | --- | --- |
-| Classification | Chronological split with train-only preprocessing. Use validation for later model and threshold selection. |
-| Clustering | Seeded train, validation, and test split. All candidates use the same transformed features and validation rows. Complete linkage uses a fixed sample of 3,500 training bookings. |
-| Regression | Document the prediction point, feature eligibility, tuning procedure, and held-out results when the experiments are published. |
+| Classification | Chronological split with train-only preprocessing, 3-fold expanding chronological CV tuning, PCA/LDA comparison, validation-only selection, and final test scoring. |
+| Clustering | Seeded 70/15/15 split. All candidates use the same transformed features and validation rows. Complete linkage uses a fixed sample of 3,500 training bookings. |
+| Regression | Temporal grouped split (`ADR_Regression/config.yaml`), 36 booking-time features, train-only target winsorization, CV hyperparameter tuning, and held-out test metrics. |
 
 > [!NOTE]
-> The shared EDA’s target-dependent zero-guest filtering and deduplication assumptions still need review. The clustering report documents how the clustering cohort handles the remaining zero-guest bookings and which fields were excluded to limit leakage.
+> The shared EDA’s target-dependent zero-guest filtering and deduplication assumptions should be discussed explicitly in the Leakage Audit section of the final report.
 
 ## Project checklist
 
 - [x] Shared H2 exploration and cleaning
-- [x] Chronological classification splits and initial logistic regression evaluation
-- [x] Clustering baseline and tuned comparisons, PCA plots, and dendrogram
-- [x] Saved clustering predictor and reload verification
-- [ ] Final classification comparisons and fresh holdout evaluation
-- [ ] Regression model comparisons and final results
-- [ ] Supervised PCA and LDA comparisons
-- [ ] Integrated application and final demo
+- [x] Chronological classification splits, 5-family baseline & tuned comparisons, and held-out test evaluation
+- [x] Supervised PCA and LDA dimensionality reduction experiments
+- [x] Regression 4-family baseline & tuned comparisons, leakage audit, and saved pipeline
+- [x] Clustering baseline and tuned comparisons, PCA plots, dendrogram, and saved predictor
+- [x] Unified FastAPI booking desk & Model Analysis application tested end-to-end
 
 ## Team
 

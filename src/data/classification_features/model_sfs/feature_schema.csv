@@ -1,0 +1,111 @@
+Model,Mode,Position,Feature,SelectedBySFS
+Logistic regression,basic,1,LeadTime,True
+Logistic regression,basic,2,StaysInWeekendNights,True
+Logistic regression,basic,3,StaysInWeekNights,True
+Logistic regression,basic,4,Adults,True
+Logistic regression,basic,5,Children,True
+Logistic regression,basic,6,IsRepeatedGuest,True
+Logistic regression,basic,7,PreviousCancellations,True
+Logistic regression,basic,8,PreviousBookingsNotCanceled,True
+Logistic regression,basic,9,ArrivalDateYear,True
+Logistic regression,basic,10,Meal,False
+Logistic regression,basic,11,Country,True
+Logistic regression,basic,12,MarketSegment,False
+Logistic regression,basic,13,DistributionChannel,False
+Logistic regression,basic,14,ReservedRoomType,True
+Logistic regression,basic,15,DepositType,True
+Logistic regression,basic,16,Agent,True
+Logistic regression,basic,17,CustomerType,True
+Logistic regression,basic,18,ArrivalDateMonth,False
+Logistic regression,sfs,1,LeadTime,True
+Logistic regression,sfs,2,PreviousCancellations,True
+Logistic regression,sfs,3,Country,True
+Logistic regression,sfs,4,PreviousBookingsNotCanceled,True
+Logistic regression,sfs,5,Agent,True
+Logistic regression,sfs,6,DepositType,True
+Logistic regression,sfs,7,StaysInWeekNights,True
+Logistic regression,sfs,8,CustomerType,True
+Logistic regression,sfs,9,StaysInWeekendNights,True
+Logistic regression,sfs,10,ArrivalDateDayOfMonth,True
+Logistic regression,sfs,11,ArrivalDateYear,True
+Logistic regression,sfs,12,Babies,True
+Logistic regression,sfs,13,Adults,True
+Logistic regression,sfs,14,Children,True
+Logistic regression,sfs,15,IsRepeatedGuest,True
+Logistic regression,sfs,16,ReservedRoomType,True
+Logistic regression,sfs,17,ArrivalDateWeekNumber,True
+Logistic regression,combined,1,LeadTime,True
+Logistic regression,combined,2,StaysInWeekendNights,True
+Logistic regression,combined,3,StaysInWeekNights,True
+Logistic regression,combined,4,Adults,True
+Logistic regression,combined,5,Children,True
+Logistic regression,combined,6,IsRepeatedGuest,True
+Logistic regression,combined,7,PreviousCancellations,True
+Logistic regression,combined,8,PreviousBookingsNotCanceled,True
+Logistic regression,combined,9,ArrivalDateYear,True
+Logistic regression,combined,10,Meal,False
+Logistic regression,combined,11,Country,True
+Logistic regression,combined,12,MarketSegment,False
+Logistic regression,combined,13,DistributionChannel,False
+Logistic regression,combined,14,ReservedRoomType,True
+Logistic regression,combined,15,DepositType,True
+Logistic regression,combined,16,Agent,True
+Logistic regression,combined,17,CustomerType,True
+Logistic regression,combined,18,ArrivalDateMonth,False
+Logistic regression,combined,19,ArrivalDateDayOfMonth,True
+Logistic regression,combined,20,Babies,True
+Logistic regression,combined,21,ArrivalDateWeekNumber,True
+XGBoost,basic,1,LeadTime,True
+XGBoost,basic,2,StaysInWeekendNights,True
+XGBoost,basic,3,StaysInWeekNights,True
+XGBoost,basic,4,Adults,True
+XGBoost,basic,5,Children,True
+XGBoost,basic,6,IsRepeatedGuest,True
+XGBoost,basic,7,PreviousCancellations,True
+XGBoost,basic,8,PreviousBookingsNotCanceled,True
+XGBoost,basic,9,ArrivalDateYear,True
+XGBoost,basic,10,Meal,True
+XGBoost,basic,11,Country,True
+XGBoost,basic,12,MarketSegment,True
+XGBoost,basic,13,DistributionChannel,False
+XGBoost,basic,14,ReservedRoomType,True
+XGBoost,basic,15,DepositType,True
+XGBoost,basic,16,Agent,True
+XGBoost,basic,17,CustomerType,True
+XGBoost,basic,18,ArrivalDateMonth,False
+XGBoost,sfs,1,PreviousCancellations,True
+XGBoost,sfs,2,LeadTime,True
+XGBoost,sfs,3,Country,True
+XGBoost,sfs,4,Agent,True
+XGBoost,sfs,5,ArrivalDateYear,True
+XGBoost,sfs,6,CustomerType,True
+XGBoost,sfs,7,DepositType,True
+XGBoost,sfs,8,PreviousBookingsNotCanceled,True
+XGBoost,sfs,9,Adults,True
+XGBoost,sfs,10,StaysInWeekNights,True
+XGBoost,sfs,11,Babies,True
+XGBoost,sfs,12,Children,True
+XGBoost,sfs,13,MarketSegment,True
+XGBoost,sfs,14,IsRepeatedGuest,True
+XGBoost,sfs,15,ReservedRoomType,True
+XGBoost,sfs,16,StaysInWeekendNights,True
+XGBoost,sfs,17,Meal,True
+XGBoost,combined,1,LeadTime,True
+XGBoost,combined,2,StaysInWeekendNights,True
+XGBoost,combined,3,StaysInWeekNights,True
+XGBoost,combined,4,Adults,True
+XGBoost,combined,5,Children,True
+XGBoost,combined,6,IsRepeatedGuest,True
+XGBoost,combined,7,PreviousCancellations,True
+XGBoost,combined,8,PreviousBookingsNotCanceled,True
+XGBoost,combined,9,ArrivalDateYear,True
+XGBoost,combined,10,Meal,True
+XGBoost,combined,11,Country,True
+XGBoost,combined,12,MarketSegment,True
+XGBoost,combined,13,DistributionChannel,False
+XGBoost,combined,14,ReservedRoomType,True
+XGBoost,combined,15,DepositType,True
+XGBoost,combined,16,Agent,True
+XGBoost,combined,17,CustomerType,True
+XGBoost,combined,18,ArrivalDateMonth,False
+XGBoost,combined,19,Babies,True

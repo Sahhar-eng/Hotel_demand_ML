@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>abdo_pasha_hotel · Booking desk</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+<body><header><a class="brand" href="#book"><span aria-hidden="true">✺</span> abdo_pasha_hotel</a><nav aria-label="Main navigation">
+<a href="#book">Booking desk</a><a href="#history">History</a><a href="#analysis">Model analysis</a></nav></header>
+<main><div id="error" role="alert" hidden></div>
+<section id="book"><div class="heading"><small>Front office</small><h1>Booking desk</h1><p>Enter a stay to book it and see its model predictions.</p></div>
+<div class="layout"><form id="form"><fieldset><legend>Stay details</legend><div class="grid" id="stay"></div></fieldset>
+<fieldset><legend>Reservation details</legend><div class="grid" id="reservation"></div></fieldset>
+<details><summary>Guest history &amp; agency</summary><div class="grid" id="guest"></div></details>
+<button type="submit" id="submit" disabled>Book stay <span>→</span></button></form>
+<aside><small>Reservation summary</small><h2 id="summary">Your stay</h2><p id="dates"></p><hr>
+<div id="result" aria-live="polite"><h3>Booking predictions</h3><p>Book the stay to view its cancellation forecast, estimated daily rate, and guest segment.</p></div></aside></div></section>
+<section id="history" hidden><div class="heading"><small>Front office</small><h1>Booking history</h1><p>The latest 60 bookings, with their original predictions. Select a stay to see the details.</p></div><div id="history-list"></div></section>
+<section id="analysis" hidden><div class="heading"><small>City Hotel · H2 dataset</small><h1>Model analysis</h1><p>Training data, validation results, and booking segments.</p></div><div id="report"></div></section>
+</main></body></html>

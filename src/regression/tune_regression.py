@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 from sklearn.model_selection import KFold, ParameterSampler, cross_validate
 
-from src.models import MODEL_ZOO, build_tuned_pipeline
+from src.regression.models import MODEL_ZOO, build_tuned_pipeline
 
 SCORING = {
     "rmse": "neg_root_mean_squared_error",

@@ -10,7 +10,7 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import (OneHotEncoder, OrdinalEncoder,
                                    QuantileTransformer, StandardScaler)
 
-from src.load_data import MONTH_TO_NUM
+from src.regression.load_data import MONTH_TO_NUM
 
 TARGET = "ADR"
 

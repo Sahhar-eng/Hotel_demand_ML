@@ -6,8 +6,8 @@ DATA = ROOT / "src/data"
 ARTIFACT = ROOT / "runtime/models.joblib"
 
 # Per-task artifact & output locations used across the project
-REGRESSION_ARTIFACT_DIR = ROOT / "ADR_Regression/artifacts/regression"
-REGRESSION_OUTPUT_DIR = ROOT / "ADR_Regression/outputs/regression"
+REGRESSION_ARTIFACT_DIR = ROOT / "artifacts/regression"
+REGRESSION_OUTPUT_DIR = ROOT / "outputs/regression"
 CLASSIFICATION_ARTIFACT = ROOT / "artifacts/classification/best_classifier.joblib"
 CLASSIFICATION_OUTPUT_DIR = ROOT / "outputs/classification"
 CLUSTERING_ARTIFACT = ROOT / "artifacts/clustering/booking_segments.joblib"

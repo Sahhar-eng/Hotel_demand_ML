@@ -160,8 +160,8 @@ function analysisView(r) {
         ])
       )
     ),
-    panel('Task A · ADR Regression (ADR_Regression pipeline)',
-      el('p', 'Loaded directly from ADR_Regression/artifacts/regression/best_model.joblib (36 derived booking-time features, temporal grouped split).'),
+    panel('Task A · ADR Regression (src/regression pipeline)',
+      el('p', 'Loaded directly from artifacts/regression/best_model.joblib (36 derived booking-time features, temporal grouped split).'),
       table(
         ['Model', 'Config', 'Val MAE', 'Val RMSE', 'Val R²', 'Test MAE', 'Test RMSE', 'Test R²', 'Time (s)', 'Deployed'],
         (r.regression_comparison || []).map(m => [

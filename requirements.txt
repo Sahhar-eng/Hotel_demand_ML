@@ -38,5 +38,6 @@ uvicorn
 threadpoolctl
 
 # Utilities
+pyyaml
 tqdm
 openpyxl

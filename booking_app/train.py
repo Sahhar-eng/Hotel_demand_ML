@@ -32,7 +32,7 @@ def train(*, retrain: bool = False, retune: bool = False) -> None:
             lambda v: str(v).strip() if pd.notna(v) else np.nan
         )
 
-    print("1/3 Loading ADR Regression pipeline & saved weights (ADR_Regression)...", flush=True)
+    print("1/3 Loading ADR Regression pipeline & saved weights (artifacts/regression)...", flush=True)
     regression_bundle, regression_report = load_regression_bundle()
     print("    Selected:", regression_report["selected"]["model"], "|", regression_report["selected"]["score"], flush=True)
 

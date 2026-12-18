@@ -8,8 +8,8 @@ import joblib
 import pandas as pd
 import yaml
 
-from src.load_data import load_raw, profile, resolve_data_path, validate_schema
-from src.evaluate_regression import (METRIC_COLUMNS,
+from src.regression.load_data import load_raw, profile, resolve_data_path, validate_schema
+from src.regression.evaluate_regression import (METRIC_COLUMNS,
                                                 plot_adr_by_category,
                                                 plot_feature_importance,
                                                 plot_model_comparison,
@@ -18,14 +18,14 @@ from src.evaluate_regression import (METRIC_COLUMNS,
                                                 plot_search_progress,
                                                 plot_target_distribution,
                                                 regression_metrics, to_markdown)
-from src.build_features import (CATEGORICAL_FEATURES, NUMERIC_FEATURES,
+from src.regression.build_features import (CATEGORICAL_FEATURES, NUMERIC_FEATURES,
                                          build_feature_frame,
                                          feature_audit_table)
-from src.preprocess import (TargetWinsorizer, clean, eda_summary,
+from src.regression.preprocess import (TargetWinsorizer, clean, eda_summary,
                                           split_data)
-from src.models import (MODEL_ORDER, MODEL_ZOO, build_pipeline,
+from src.regression.models import (MODEL_ORDER, MODEL_ZOO, build_pipeline,
                                    describe_search_spaces)
-from src.tune_regression import (candidate_list, finalize_search,
+from src.regression.tune_regression import (candidate_list, finalize_search,
                                         search_candidates)
 
 TARGET = "ADR"

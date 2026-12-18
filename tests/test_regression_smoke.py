@@ -5,11 +5,11 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from src.load_data import validate_schema
-from src.build_features import (CATEGORICAL_FEATURES, NUMERIC_FEATURES,
+from src.regression.load_data import validate_schema
+from src.regression.build_features import (CATEGORICAL_FEATURES, NUMERIC_FEATURES,
                                          build_feature_frame,
                                          build_preprocessor)
-from src.preprocess import TargetWinsorizer, clean, split_data
+from src.regression.preprocess import TargetWinsorizer, clean, split_data
 
 DATA_PATH = "src/data/raw/H2.csv"
 

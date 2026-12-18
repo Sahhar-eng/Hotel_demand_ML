@@ -7,7 +7,7 @@ from sklearn.linear_model import LinearRegression, Ridge
 from sklearn.neighbors import KNeighborsRegressor
 from sklearn.pipeline import Pipeline
 
-from src.build_features import build_preprocessor
+from src.regression.build_features import build_preprocessor
 
 SEED = 42
 

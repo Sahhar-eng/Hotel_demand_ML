@@ -23,8 +23,8 @@ from __future__ import annotations
 import argparse
 import sys
 
-from src.models import MODEL_ORDER
-from src.pipeline import (load_config, stage_ablate, stage_all,
+from src.regression.models import MODEL_ORDER
+from src.regression.pipeline import (load_config, stage_ablate, stage_all,
                                      stage_analyze, stage_evaluate,
                                      stage_finalize, stage_protocols,
                                      stage_tune, stage_train)
@@ -112,7 +112,7 @@ def main(argv: list[str] | None = None) -> int:
     elif args.command == "all":
         stage_all(cfg)
     elif args.command == "predict":
-        from src.predict_regression import cli_predict
+        from src.regression.predict_regression import cli_predict
         cli_predict(cfg["paths"]["artifacts_dir"], args.input_csv,
                     0 if args.no_demo else args.demo_rows,
                     cfg["paths"]["data_path"])

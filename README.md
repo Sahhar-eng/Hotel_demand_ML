@@ -22,8 +22,8 @@ The project uses **H2**, the City Hotel portion of the Hotel Booking Demand data
 
 | Task | Objective | Code (main implementation) | Status |
 | --- | --- | --- | --- |
-| **Regression** | Predict the Average Daily Rate (`ADR`) | [`ADR_Regression/main.py`](ADR_Regression/main.py) | ✅ 4 models (baseline & tuned), leakage audit, and saved `hist_gradient_boosting` pipeline |
-| **Classification** | Predict whether a booking will be canceled (`IsCanceled`) | [`booking_app/pipelines.py`](booking_app/pipelines.py) · `python -m booking_app.train --retune` | ✅ 5+ models (baseline & tuned), PCA & LDA experiments, final test evaluation, and saved `XGBoost` pipeline |
+| **Regression** | Predict the Average Daily Rate (`ADR`) | [`src/regression/main.py`](src/regression/main.py) · `python -m src.regression.main` | ✅ 4 models (baseline & tuned), leakage audit, and saved `hist_gradient_boosting` pipeline |
+| **Classification** | Predict whether a booking will be canceled (`IsCanceled`) | [`src/classification/pipeline.py`](src/classification/pipeline.py) · `python -m src.classification.pipeline --retune` | ✅ 5+ models (baseline & tuned), PCA & LDA experiments, final test evaluation, and saved `XGBoost` pipeline |
 | **Clustering** | Identify booking segments from booking attributes | [`src/clustering/pipeline.py`](src/clustering/pipeline.py) · `python -m src.clustering.pipeline` | ✅ 3 algorithms (baseline & tuned), PCA plots, dendrogram, segment profiles, and saved K-Means predictor |
 | **Application** | Present predictions and model analysis through a shared interface | [`booking_app/`](booking_app/) | ✅ Integrated FastAPI booking desk & Model Analysis dashboard |
 
@@ -135,7 +135,7 @@ Complete-link clustering, tuned separately, found the same split and agrees with
 
 ## 💰 Regression results
 
-The [ADR regression workflow](ADR_Regression/main.py) predicts **Average Daily Rate (`ADR`)** at booking creation using **36 engineered booking-time features** on a temporal grouped split (`54,658` train / `11,718` val / `11,746` test), excluding 6 post-booking leakage columns (`IsCanceled`, `ReservationStatus`, `ReservationStatusDate`, `AssignedRoomType`, `BookingChanges`, `DaysInWaitingList`).
+The [ADR regression workflow](src/regression/main.py) predicts **Average Daily Rate (`ADR`)** at booking creation using **36 engineered booking-time features** on a temporal grouped split (`54,658` train / `11,718` val / `11,746` test), excluding 6 post-booking leakage columns (`IsCanceled`, `ReservationStatus`, `ReservationStatusDate`, `AssignedRoomType`, `BookingChanges`, `DaysInWaitingList`).
 
 | Model | Baseline Test RMSE | Tuned Test RMSE | Tuned Test MAE | Tuned Test $R^2$ | Deployed |
 | --- | ---: | ---: | ---: | ---: | :---: |
@@ -144,7 +144,7 @@ The [ADR regression workflow](ADR_Regression/main.py) predicts **Average Daily R
 | Random Forest | 25.05 | 25.56 | 18.87 | 0.6059 | |
 | **HistGradientBoosting** | 24.31 | **22.31** | **16.07** | **0.6998** | ✅ |
 
-[Regression comparison](ADR_Regression/outputs/regression/model_comparison.csv) · [Leakage audit](ADR_Regression/outputs/regression/leakage_audit.csv) · [Metadata](ADR_Regression/artifacts/regression/metadata.json)
+[Regression comparison](outputs/regression/model_comparison.csv) · [Leakage audit](outputs/regression/leakage_audit.csv) · [Metadata](artifacts/regression/metadata.json)
 
 ---
 
@@ -161,7 +161,7 @@ python -m venv .venv
 
 Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/) for the booking desk UI or [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs) for the interactive API docs.
 
-- `python -m booking_app.train` **loads** the saved per-task artifacts (`ADR_Regression/artifacts/regression/best_model.joblib`, `artifacts/classification/best_classifier.joblib`, `artifacts/clustering/booking_segments.joblib`) and packages them into `runtime/models.joblib` without retraining.
+- `python -m booking_app.train` **loads** the saved per-task artifacts (`artifacts/regression/best_model.joblib`, `artifacts/classification/best_classifier.joblib`, `artifacts/clustering/booking_segments.joblib`) and packages them into `runtime/models.joblib` without retraining.
 - Pass `--retrain` to rebuild locked classification and clustering artifacts from Python, or `--retune` to also re-run chronological CV hyperparameter tuning for classification.
 
 ### Regenerate each task
@@ -170,8 +170,8 @@ Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/) for the booking desk UI or
 | --- | --- | --- |
 | 1 · Clean and explore H2 | [general_EDA.ipynb](src/Notebooks/general_EDA.ipynb) | Cleaned City Hotel CSV and EDA |
 | 2 · Prepare classification data | [classification_feature.ipynb](src/Notebooks/classification_feature.ipynb) | Chronological splits and EDA figures |
-| 3 · Classification + PCA/LDA + export | `python -m booking_app.train --retune` · walkthrough: [classification_models_and_tuning.ipynb](src/Notebooks/classification_models_and_tuning.ipynb) | Baseline vs. tuned comparisons, PCA/LDA tables, final test results, and `artifacts/classification/best_classifier.joblib` |
-| 4 · Regression (ADR) | [ADR_Regression/main.py](ADR_Regression/main.py) | Comparison tables, figures, and `ADR_Regression/artifacts/regression/best_model.joblib` |
+| 3 · Regression (ADR) | `python -m src.regression.main all` · [src/regression/main.py](src/regression/main.py) | Comparison tables, figures, and `artifacts/regression/best_model.joblib` |
+| 4 · Classification + PCA/LDA + export | `python -m src.classification.pipeline --retune` · walkthrough: [classification_models_and_tuning.ipynb](src/Notebooks/classification_models_and_tuning.ipynb) | Baseline vs. tuned comparisons, PCA/LDA tables, final test results, and `artifacts/classification/best_classifier.joblib` |
 | 5 · Clustering | `python -m src.clustering.pipeline` · walkthrough: [clustering_model.ipynb](src/Notebooks/clustering_model.ipynb) | Comparison tables, figures, profiles, and `artifacts/clustering/booking_segments.joblib` |
 | 6 · Launch web app | `.\.venv\Scripts\python -m uvicorn booking_app.api:app --host 127.0.0.1 --port 8000` | End-to-end FastAPI booking desk & model analysis dashboard |
 
@@ -184,31 +184,34 @@ If you are using the existing cleaned CSV and classification splits, you can ope
 ```text
 Hotel_demand_ML/
 ├── CSE382_Project_Description_Milestones.pdf
+├── ML_milestone1.pdf
 ├── README.md
 ├── requirements.txt
-├── ADR_Regression/                 # Task A: modular regression pipeline, outputs & artifact
+├── config.yaml                     # Regression pipeline configuration (root-relative paths)
 ├── booking_app/                    # Unified FastAPI backend + web UI (all 3 pipelines)
 ├── src/
-│   ├── clustering/
-│   │   └── pipeline.py             # Task C: clustering experiment (python -m src.clustering.pipeline)
+│   ├── regression/                 # Task A: ADR regression CLI & modules (python -m src.regression.main)
+│   ├── classification/             # Task B: classification + PCA/LDA CLI (python -m src.classification.pipeline)
+│   ├── clustering/                 # Task C: clustering pipeline (python -m src.clustering.pipeline)
+│   ├── preprocessing/              # Compatibility shim for target_winsorizer.joblib
 │   ├── Notebooks/                  # Supplementary walkthroughs
 │   │   ├── general_EDA.ipynb
 │   │   ├── classification_feature.ipynb
 │   │   ├── classification_models_and_tuning.ipynb
 │   │   └── clustering_model.ipynb
-│   └── data/
-│       ├── raw/H2.csv
-│       ├── processed_EDA/H2_cleaned.csv
-│       └── classification_features/basic/
+│   └── data/                       # Single shared dataset folder (H2.csv, H2_cleaned.csv, splits)
 ├── outputs/
+│   ├── regression/                 # Baseline vs tuned, tuning curves, leakage audit, and figures
 │   ├── classification/             # Baseline vs tuned, PCA/LDA, and final test tables
 │   └── clustering/                 # Report, comparison, grid search, profiles, and figures
 ├── artifacts/
+│   ├── regression/                 # Local best_model.joblib + metadata.json (binaries excluded from ZIP)
 │   ├── classification/             # Local best_classifier.joblib (excluded from ZIP)
 │   └── clustering/                 # Local booking_segments.joblib (excluded from ZIP)
 ├── runtime/                        # Local models.joblib + SQLite DB (excluded from ZIP)
 └── tests/
-    └── test_booking_flow.py        # End-to-end HTTP integration tests
+    ├── test_booking_flow.py        # End-to-end FastAPI HTTP integration tests
+    └── test_regression_smoke.py    # Regression pipeline smoke tests
 ```
 
 ---
@@ -219,7 +222,7 @@ Hotel_demand_ML/
 | --- | --- |
 | Classification | Chronological split with train-only preprocessing, 3-fold expanding chronological CV tuning, PCA/LDA comparison, validation-only selection, and final test scoring. |
 | Clustering | Seeded 70/15/15 split, train-only preprocessing, 45 settings scored on the same validation rows, a selection rule fixed in advance, and one final test scoring. Complete linkage uses a fixed sample of 3,500 training bookings. |
-| Regression | Temporal grouped split (`ADR_Regression/config.yaml`), 36 booking-time features, train-only target winsorization, CV hyperparameter tuning, and held-out test metrics. |
+| Regression | Temporal grouped split (`config.yaml`), 36 booking-time features, train-only target winsorization, CV hyperparameter tuning, and held-out test metrics. |
 
 > [!NOTE]
 > The shared EDA removes zero-guest bookings only when they were *not* canceled, which uses the outcome. The clustering cohort then removes the remaining zero-guest bookings by guest count, so no zero-guest booking enters clustering, whatever its outcome. The deduplication of 25,902 exact duplicate rows (before any split) should be discussed in the Leakage Audit section of the final report.

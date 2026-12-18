@@ -7,7 +7,7 @@ import joblib
 import numpy as np
 import pandas as pd
 
-from src.build_features import add_derived_features
+from src.regression.build_features import add_derived_features
 
 
 REQUIRED_INPUTS = [

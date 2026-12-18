@@ -133,7 +133,7 @@ class ChronologicalStackingClassifier(BaseEstimator, ClassifierMixin):
 # ---------------------------------------------------------------------------
 
 def add_adr_derived_features(df: pd.DataFrame) -> pd.DataFrame:
-    """Exact derived features from ADR_Regression/src/build_features.py."""
+    """Exact derived features from src/regression/build_features.py."""
     out = df.copy()
     out["month_num"] = out["ArrivalDateMonth"].map(MONTH_TO_NUM).astype(float)
     out["month_sin"] = np.sin(2 * np.pi * out["month_num"] / 12.0)
@@ -202,7 +202,7 @@ def load_regression_bundle() -> tuple[dict, dict]:
     if not model_path.exists() or not meta_path.exists():
         raise FileNotFoundError(
             f"Missing ADR regression artifacts in {REGRESSION_ARTIFACT_DIR}. "
-            "Run ADR_Regression/main.py first."
+            "Run `python -m src.regression.main all` first."
         )
     pipeline = joblib.load(model_path)
     metadata = json.loads(meta_path.read_text(encoding="utf-8"))
@@ -246,14 +246,14 @@ def load_regression_bundle() -> tuple[dict, dict]:
     selected_summary = {
         "task": "Daily rate (ADR)",
         "model": f"{metadata['selected_model']} (tuned)",
-        "feature_mode": f"{len(metadata['features'])} features (ADR_Regression)",
+        "feature_mode": f"{len(metadata['features'])} features (src/regression)",
         "metric": "Test MAE / RMSE / R2",
         "score": (
             f"MAE {metadata['test_metrics_selected_model']['mae']:.2f} · "
             f"RMSE {metadata['test_metrics_selected_model']['rmse']:.2f} · "
             f"R² {metadata['test_metrics_selected_model']['r2']:.4f}"
         ),
-        "artifact": str(model_path.relative_to(REGRESSION_ARTIFACT_DIR.parents[2])),
+        "artifact": str(model_path.relative_to(REGRESSION_ARTIFACT_DIR.parents[1])),
     }
     return {"pipeline": pipeline, "metadata": metadata}, {
         "selected": selected_summary,

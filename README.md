@@ -10,8 +10,7 @@ A machine learning project using City Hotel bookings to predict room rates, esti
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
 ![Jupyter](https://img.shields.io/badge/Jupyter-supplementary-F37626?style=flat-square&logo=jupyter&logoColor=white)
 
-[📘 Team 50 final report](CSE382_Team50_Final_Report.pdf) · [📄 Project brief](CSE382_Project_Description_Milestones.pdf) ·  [GitHub repository](https://github.com/Sahhar-eng/Hotel_demand_ML)
-
+[📘 Team 50 final report](CSE382_Team50_Final_Report.pdf) · [📄 Project brief](CSE382_Project_Description_Milestones.pdf) ·
 [Overview](#overview) · [Quick start](#quick-start) · [Regression](#regression) · [Classification](#classification) · [Clustering](#clustering) · [Structure](#repository-structure) · [Submission](#submission) · [Team](#team)
 
 ## Overview

@@ -5,7 +5,7 @@
     "n_init": 10
   },
   "source_rows": 53275,
-  "role": "Primary",
+  "cohort_rows": 53264,
   "split_sizes": {
     "train": 37284,
     "validation": 7990,
@@ -57,11 +57,11 @@
     ]
   },
   "pca_explained_variance": [
-    0.415462929191026,
-    0.24627540672565185
+    0.4154629291909594,
+    0.24627540672561446
   ],
   "scikit_learn_version": "1.9.1",
-  "grid_search_seconds": 126.42301770002814,
+  "grid_search_seconds": 34.90959370000019,
   "preprocessing": {
     "numeric_imputation": "Training medians",
     "log1p": [
@@ -96,6 +96,6 @@
     ],
     "pca": "Visualization only"
   },
-  "selection": "Maximize validation silhouette within the selected role among converged models with at least 2% in each validation cluster. Break ties with lower Davies\u2013Bouldin, then fewer clusters.",
+  "selection": "Highest validation silhouette among converged settings where every cluster holds at least 2% of validation bookings and of the rows used to fit. Ties: lower Davies-Bouldin, then fewer clusters, then the baseline.",
   "predictor_input": "Raw booking DataFrame"
 }

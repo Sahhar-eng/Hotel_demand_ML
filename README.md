@@ -252,4 +252,3 @@ Hotel_demand_ML/
 
 - [CSE382 project description and milestones](CSE382_Project_Description_Milestones.pdf)
 - [Hotel Booking Demand datasets — António, Almeida, and Nunes](https://pmc.ncbi.nlm.nih.gov/articles/PMC6297060/)
-- [Clustering report and saved-model handoff](outputs/clustering/results_summary.md)

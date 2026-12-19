@@ -105,7 +105,7 @@ def book(b: Booking):
             raise HTTPException(422, f"Choose a supported value for {key}.")
 
     nights = (b.departure - b.arrival).days
-    weekend = sum((b.arrival + timedelta(days=i)).weekday() >= 5 for i in range(nights))
+    weekend = sum((b.arrival + timedelta(days=i)).weekday() in (6, 0) for i in range(nights))
     raw_row = dict(
         **categories,
         Agent=b.agent,

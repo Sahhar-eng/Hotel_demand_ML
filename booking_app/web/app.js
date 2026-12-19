@@ -142,7 +142,7 @@ function analysisView(r) {
         Object.values(r.selected).map(m => [m.task, m.model, m.feature_mode, m.score])
       )
     ),
-    panel('Task B · Classification (Baseline vs. Tuned)',
+    panel('Cancellation classification (Baseline vs. Tuned)',
       el('p', 'Models are tuned via 3-fold expanding chronological CV on training rows and selected by validation PR-AUC (AveragePrecision), then scored once on the held-out chronological test split.'),
       table(
         ['Model', 'Config', 'Val PR-AUC', 'Val ROC-AUC', 'Test PR-AUC', 'Test ROC-AUC', 'Test F1', 'Test Acc', 'Time (s)', 'Deployed'],
@@ -151,7 +151,7 @@ function analysisView(r) {
         ])
       )
     ),
-    panel('Section 9 · PCA & LDA dimensionality reduction comparison',
+    panel('PCA & LDA comparison',
       el('p', pcaNote),
       table(
         ['Model', 'Feature Space', 'Dim', 'Val PR-AUC', 'Val ROC-AUC', 'Val F1', 'Val Acc', 'Time (s)'],
@@ -160,7 +160,7 @@ function analysisView(r) {
         ])
       )
     ),
-    panel('Task A · ADR Regression (src/regression pipeline)',
+    panel('Daily rate (ADR) regression',
       el('p', 'Loaded directly from artifacts/regression/best_model.joblib (36 derived booking-time features, temporal grouped split).'),
       table(
         ['Model', 'Config', 'Val MAE', 'Val RMSE', 'Val R²', 'Test MAE', 'Test RMSE', 'Test R²', 'Time (s)', 'Deployed'],
@@ -169,7 +169,7 @@ function analysisView(r) {
         ])
       )
     ),
-    panel('Task C · Booking segmentation (Clustering pipeline)',
+    panel('Booking segmentation (Clustering)',
       el('p', 'K-Means (k=2) on log1p-scaled LeadTime & TotalNights, standardized PartySize, and 1/√2-weighted one-hot categories (Meal, MarketSegment, CustomerType).'),
       table(
         ['Family', 'Config', 'Clusters', 'Val Sil.', 'Val DB', 'Test Sil.', 'Test DB', 'Deployed'],

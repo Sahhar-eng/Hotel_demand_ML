@@ -1,12 +1,4 @@
-"""Assemble the booking app's unified inference bundle from the project's saved task artifacts.
-
-By default, this script LOADS saved artifacts for Regression, Classification, and Clustering
-without retraining or re-tuning. Only missing/incompatible artifacts are built from locked
-winning configurations. Pass `--retrain` to rebuild classification & clustering artifacts,
-or `--retune` to also re-run chronological CV hyperparameter search for classification.
-"""
-from __future__ import annotations
-
+"""Builds the booking app's runtime/models.joblib from saved model artifacts."""
 import argparse
 import os
 from tempfile import NamedTemporaryFile
@@ -24,7 +16,7 @@ from .pipelines import (
 )
 
 
-def train(*, retrain: bool = False, retune: bool = False) -> None:
+def train(retrain=False, retune=False):
     cleaned = pd.read_csv(DATA / "processed_EDA/H2_cleaned.csv")
     cleaned.columns = cleaned.columns.str.strip()
     for col in CATEGORIES:
@@ -36,7 +28,7 @@ def train(*, retrain: bool = False, retune: bool = False) -> None:
     regression_bundle, regression_report = load_regression_bundle()
     print("    Selected:", regression_report["selected"]["model"], "|", regression_report["selected"]["score"], flush=True)
 
-    print("2/3 Loading/building Classification pipeline (Logistic, KNN, RF, XGBoost, Stacking + PCA/LDA)...", flush=True)
+    print("2/3 Loading/building Classification pipeline (Logistic, KNN, RF, XGBoost + PCA/LDA)...", flush=True)
     classification_bundle, classification_report = load_or_build_classification_bundle(
         cleaned, force_retrain=retrain, retune=retune
     )
@@ -93,7 +85,7 @@ def train(*, retrain: bool = False, retune: bool = False) -> None:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Assemble or rebuild the booking app's 3-task model bundle.")
     parser.add_argument("--retrain", action="store_true", help="Refit locked classification & clustering artifacts.")
-    parser.add_argument("--retune", action="store_true", help="Re-run chronological CV tuning for classification.")
+    parser.add_argument("--retune", action="store_true", help="Re-run chronological CV Grid Search + Optuna tuning.")
     args = parser.parse_args()
     with threadpool_limits(limits=2):
         train(retrain=args.retrain, retune=args.retune)

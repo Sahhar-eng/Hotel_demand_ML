@@ -1,11 +1,10 @@
-"""Shared paths, feature schemas, and value mappings for the booking app."""
+"""Paths, feature lists, and value mappings for the booking app."""
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "src/data"
 ARTIFACT = ROOT / "runtime/models.joblib"
 
-# Per-task artifact & output locations used across the project
 REGRESSION_ARTIFACT_DIR = ROOT / "artifacts/regression"
 REGRESSION_OUTPUT_DIR = ROOT / "outputs/regression"
 CLASSIFICATION_ARTIFACT = ROOT / "artifacts/classification/best_classifier.joblib"

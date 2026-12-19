@@ -187,7 +187,7 @@ The two axes show 66.2% of training variance. Clustering uses all 18 transformed
 
 ![Complete-link dendrogram with the two-cluster cut](outputs/clustering/hierarchical_dendrogram.png)
 
-[Full clustering report](outputs/clustering/results_summary.md) · [Model comparison](outputs/clustering/model_comparison.csv) · [All grid trials](outputs/clustering/grid_search.csv) · [K-Means profiles](outputs/clustering/cluster_profiles.csv) · [Hierarchical profiles](outputs/clustering/hierarchical_cluster_profiles.csv) · [Market segment mix](outputs/clustering/market_segment_mix.png)
+[Model comparison](outputs/clustering/model_comparison.csv) · [All grid trials](outputs/clustering/grid_search.csv) · [K-Means profiles](outputs/clustering/cluster_profiles.csv) · [Hierarchical profiles](outputs/clustering/hierarchical_cluster_profiles.csv) · [Market segment mix](outputs/clustering/market_segment_mix.png)
 
 </details>
 
